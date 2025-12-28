@@ -1,0 +1,17 @@
+# --- JAVA / SPRING ---
+target/
+*.class
+.idea/
+*.iml
+.vscode/
+*.log
+
+# --- NODE / REACT ---
+node_modules/
+dist/
+build/
+.env
+.DS_Store
+
+# --- DOCKER ---
+.docker/
