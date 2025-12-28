@@ -22,7 +22,7 @@ public class AuthenticationService {
     public AuthenticationResponse register(RegisterRequest request) {
         var user = User.builder()
                 .username(request.getUsername())
-                .password(passwordEncoder.encode(request.getPassword())) // 🔒 Criptografa antes de salvar!
+                .password(passwordEncoder.encode(request.getPassword())) // Criptografa antes de salvar
                 .role(request.getRole() != null ? request.getRole() : Role.ROLE_USER)
                 .build();
 

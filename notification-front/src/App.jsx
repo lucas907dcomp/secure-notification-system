@@ -13,12 +13,18 @@ function App() {
             setToken(storedToken);
         }
     }, []);
+    const handleLogout = () => {
+        localStorage.removeItem('jwt_token');
+        localStorage.removeItem('username');
+        setToken(null);
+    };
 
     return (
         <>
-            <CssBaseline /> {/* Normaliza o CSS do navegador */}
+            <CssBaseline />
             {token ? (
-                <Dashboard />
+
+                <Dashboard onLogout={handleLogout} />
             ) : (
                 <Login onLoginSuccess={(t) => setToken(t)} />
             )}

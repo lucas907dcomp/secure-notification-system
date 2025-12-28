@@ -18,7 +18,7 @@ import java.time.LocalDateTime;
 @RequiredArgsConstructor
 public class NotificationController {
 
-    private final SimpMessagingTemplate messagingTemplate; // O carteiro do WebSocket
+    private final SimpMessagingTemplate messagingTemplate;
     private final NotificationRepository repository;
 
     @PostMapping("/send")

@@ -13,5 +13,5 @@ import lombok.NoArgsConstructor;
 public class RegisterRequest {
     private String username;
     private String password;
-    private Role role; // Opcional: em produção, o backend definiria isso
+    private Role role;
 }

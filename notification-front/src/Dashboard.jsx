@@ -3,9 +3,9 @@ import SockJS from 'sockjs-client';
 import Stomp from 'stompjs';
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
-import { AppBar, Toolbar, Typography, Container, Box, Paper, List, ListItem, ListItemText } from '@mui/material';
+import { AppBar, Toolbar, Typography, Container, Box, Paper, List, ListItem, ListItemText,Button } from '@mui/material';
 
-const Dashboard = () => {
+const Dashboard = ({ onLogout }) => {
     const [notifications, setNotifications] = useState([]);
     const username = localStorage.getItem('username');
 
@@ -14,7 +14,7 @@ const Dashboard = () => {
         const socket = new SockJS('http://localhost:8080/ws');
         const stompClient = Stomp.over(socket);
 
-        // Desabilita logs chatos do stomp no console (opcional)
+        // Desabilita logs do stomp no console (opcional)
         // stompClient.debug = null;
 
         stompClient.connect({}, (frame) => {
@@ -45,7 +45,12 @@ const Dashboard = () => {
                 <Toolbar>
                     <Typography variant="h6">Dashboard Tempo Real</Typography>
                     <Box sx={{ flexGrow: 1 }} />
-                    <Typography>Olá, {username}</Typography>
+                    <Typography sx={{ marginRight: 2 }}>Olá, {username}</Typography>
+
+
+                    <Button color="inherit" onClick={onLogout}>
+                        Sair
+                    </Button>
                 </Toolbar>
             </AppBar>
 
